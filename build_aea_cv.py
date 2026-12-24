@@ -123,7 +123,7 @@ section("Profile")
 para("Psychology undergraduate in the Qiushi Honor's Program at Zhejiang University, with empirical research "
      "experience in experimental psychology: behavioral experiments, EEG/ERP and fMRI, and computational "
      "analysis of resting-state data. Works in MATLAB and Python; maintains the code and the public site "
-     "behind an interdisciplinary research group. Incoming exchange student at Cornell University, Spring 2027.",
+     "behind an interdisciplinary research group.",
      size=10, after=0)
 
 # ---------------- education ----------------
