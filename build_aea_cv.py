@@ -121,8 +121,8 @@ p = para("Application: Student AEA Data Editor Research Aide II — LDI Replicat
 # ---------------- profile ----------------
 section("Profile")
 para("Psychology undergraduate in the Qiushi Honor's Program at Zhejiang University, with empirical research "
-     "experience in experimental psychology: behavioral experiments, EEG/ERP and fMRI, and computational "
-     "analysis of resting-state data. Works in MATLAB and Python; maintains the code and the public site "
+     "experience in experimental psychology: behavioral experiments, EEG/ERP and fMRI. Works in MATLAB and "
+     "Python; maintains the code and the public site "
      "behind an interdisciplinary research group.",
      size=10, after=0)
 
@@ -152,14 +152,6 @@ bullet("Data: behavioral experiments, EEG/ERP, fMRI, eye-tracking; computational
 
 # ---------------- research ----------------
 section("Research Experience")
-
-entry("BrainState — a resting-state brain-state measurement toolkit", "2026 – Present",
-      "Zhejiang University")
-bullet("Computes dynamic brain entropy over sliding windows, clusters the window-wise measures by k-means "
-       "into recurrent brain states, and describes states by occupancy and dwell time.")
-bullet("Applies the measures to patient groups against matched controls.")
-bullet("Independently re-ran the analysis pipeline of the group's published brain-state work as the "
-       "starting point.")
 
 entry("Visual Mental Imagery and Aphantasia", "2026 – Present",
       "Zhejiang University · with Dr. Jianghao Liu, Paris Brain Institute (ICM)")
