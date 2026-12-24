@@ -123,7 +123,8 @@ section("Profile")
 para("Psychology undergraduate in the Qiushi Honor's Program at Zhejiang University, with empirical research "
      "experience in experimental psychology: behavioral experiments, EEG/ERP and fMRI. Works in MATLAB and "
      "Python; maintains the code and the public site "
-     "behind an interdisciplinary research group.",
+     "behind an interdisciplinary research group. Currently learning R and working through Data Science for "
+     "Psychologists, and keen to develop further in this direction.",
      size=10, after=0)
 
 # ---------------- education ----------------
@@ -143,11 +144,12 @@ entry("University of Oxford — Oxford Prospects Winter Visit", "2026",
 
 # ---------------- skills ----------------
 section("Technical Skills")
-bullet("Statistical software and programming: MATLAB, Python, C")
+bullet("Statistical software and programming: MATLAB, Python, C; R (beginner — self-studying Data Science for Psychologists)")
 bullet("Statistics: experimental design; signal detection theory; regression; structural equation modeling; "
        "probability and mathematical statistics")
 bullet("Experiment software: PsychoPy, jsPsych")
 bullet("Reproducible workflow: Git; command line; LaTeX; Jekyll (the group's public website)")
+bullet("Computing environment: Windows (including Remote Desktop), macOS")
 bullet("Data: behavioral experiments, EEG/ERP, fMRI, eye-tracking; computational modeling")
 
 # ---------------- research ----------------
