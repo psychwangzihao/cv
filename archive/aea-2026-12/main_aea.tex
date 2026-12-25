@@ -1,0 +1,287 @@
+% ============================================================
+%  Wang Zihao — Curriculum Vitae
+%  Engine: XeLaTeX  (compile with:  tectonic main.tex)
+%  Also works on Overleaf (set compiler to XeLaTeX)
+%
+%  Layout mirrors Owen Morgan's CV (github.com/opmorgan/cv):
+%    · \documentclass{article} (10pt), margin=1in
+%    · section heading: \large\bfseries + [\titlerule]
+%    · entry: date in a .15\textwidth column | short \vline tick |
+%      content; title bold / "Institution (\textit{location})" /
+%      detail note in \small (prose, no bullets)
+%      —— **没日期时不留那条日期栏**，整幅排（空栏会把文字推到看不出原因的位置）
+%    · \awardentry and \skillentry macros
+%    · blue hyperlinks; "Source code for this CV" at the end
+%  Spacing: 条目间距由 \entryskip 一个值控制（见下），行距由 \linespread 控制。
+%  ⚠️ 这两处 + 姓名下的 \vspace{1.8\entryskip} 是整体收紧/放松的三个旋钮，改一处即可全篇生效。
+%  Font: Avenir (as in the reference CV) with a TeX Gyre Heros
+%  fallback, so the same file still compiles on Overleaf.
+%  Content and section taxonomy are the author's own.
+% ============================================================
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Avenir Book}{%
+  \setmainfont{Avenir}[
+    UprightFont    = {Avenir Book},
+    ItalicFont     = {Avenir Book Oblique},
+    BoldFont       = {Avenir Heavy},
+    BoldItalicFont = {Avenir Heavy Oblique}
+  ]%
+}{%
+  \setmainfont{texgyreheros}[
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic
+  ]%
+}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% blue hyperlinks (as in the reference CV)
+\let\oldhref\href
+\renewcommand{\href}[3][blue]{\oldhref{#2}{\color{#1}{#3}}}
+
+% ---- section heading: bold + full-width rule underneath ----
+% ---- 全篇的垂直节奏：只有两个长度，其余所有留白都是它们的倍数 ----
+%   \entryskip  条目之间（改这一个值，整篇等比例收放）
+%   \paraskip   条目**内部**段落之间（约 0.26 × \entryskip）
+%
+%  2026-10-28：为了让每一页都从章节标题开始（Technical Skills 不再掉到第 2 页
+%  开头），把下列四个值一起收了一点。再动它们之前先看到底哪一页被撑开：
+%      .41 -> .39 (entryskip)   .13 -> .10 (paraskip)
+%      .6  -> .45 (skillskip)   1.3/.9 -> 1.1/.75 (section titlespacing)
+% 之前这里是 em / cm / pt 三种单位混用、彼此没有关系，所以看上去"节奏不统一"。
+\newlength{\entryskip}
+\setlength{\entryskip}{.33cm}
+\newlength{\paraskip}
+\setlength{\paraskip}{.10cm}
+\newlength{\skillskip}   % 单行条目之间（Languages、Technical Skills）
+\setlength{\skillskip}{.45\entryskip}
+
+\titleformat{\section}
+{\needspace{3\baselineskip}\large\bfseries}
+{}
+{0em}
+{}[\titlerule]
+
+% 章节与正文的呼吸：上面松、下面紧，一段一段自然分得开。
+\titlespacing*{\section}{0pt}{1.1\entryskip}{.75\entryskip}
+
+% ---- institution line: handles all four filled/empty combinations ----
+%  #1 = institution, #2 = location
+%  both  -> "Institution (location)"      #1 only -> "Institution"
+%  #2 only -> "location" (italic)          neither -> nothing
+\newcommand{\entryline}[2]{%
+  \ifx&#1&%
+    \ifx&#2&\else\textit{#2}\fi
+  \else
+    \ifx&#2&#1\else{#1 (\textit{#2})}\fi
+  \fi}
+
+
+% ---- entry: date | short tick | title / institution (location) / detail ----
+% \entry{year}{title}{institution}{location}{detail note}
+\newcommand{\entry}[5]{%
+  \noindent
+  \ifx&#1&%
+    % 没有日期：不预留日期栏，整幅排。留着那条空栏的话，文字会被推到一个
+    % 看不出原因的位置，像悬空 —— 空栏只有在放得下日期时才有意义。
+    \begin{minipage}[t]{\textwidth}
+      \textbf{#2}\par
+      \entryline{#3}{#4}\par
+      \vspace{.15\entryskip}%
+      {\small\setlength{\parskip}{\paraskip}#5}%
+    \end{minipage}\par\vspace{\entryskip}%
+  \else
+    \begin{minipage}[t]{.15\textwidth}\raggedleft #1\end{minipage}%
+    \hfill\vline\hfill
+    \begin{minipage}[t]{.80\textwidth}
+      \textbf{#2}\par
+      \entryline{#3}{#4}\par
+      \vspace{.15\entryskip}%
+      {\small\setlength{\parskip}{\paraskip}#5}%
+    \end{minipage}\par\vspace{\entryskip}%
+  \fi
+}
+
+% ---- award entry: year | title | detail ----
+\newcommand{\awardentry}[3]{%
+  \noindent
+  \begin{minipage}[t]{.15\textwidth}\raggedleft #1\end{minipage}%
+  \hfill\vline\hfill
+  \begin{minipage}[t]{.80\textwidth}
+    \textbf{#2}\par
+    {\small #3}%
+  \end{minipage}\par\vspace{\entryskip}%
+}
+
+% ---- skill / labelled note: indented bold label + text ----
+\newcommand{\skillentry}[2]{%
+  {\hspace{2em}\textbf{#1}:} {#2}\vspace{\skillskip}%
+}
+
+\linespread{1.12}
+\setlength{\parindent}{0in}
+
+% 断词：LaTeX 默认只要词头留 2 个字母就允许断开，于是出现
+%   de-signed、Ar-tificial、As-sembles 这种"行末只剩两个字母"的断法。
+% 把词头下限提到 3，这类就没了。
+% ⚠️ 词尾下限（\righthyphenmin）**不能动**：试过提到 4，行末可断点变少，
+%    第 221 行直接顶出右边界 12.8pt（Overfull \hbox）。默认的 3 保持原样。
+\lefthyphenmin=3
+
+% 行末兜底：万一某一行实在断不开，允许它多用一点词距把它消化掉，而不是顶出
+% 右边界。之前 "Methodological & Philosophical Training" 那一行就溢出 2pt（0.7mm）——
+% 是加了 "and international" 之后才出现的。这个值只在"这行排不下"时才起作用。
+\setlength{\emergencystretch}{1em}
+
+\author{Wang Zihao}
+\title{CV}
+\date{\today}
+
+\newcommand{\monthname}{%
+  \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or
+  August\or September\or October\or November\or December\fi}
+
+\begin{document}
+
+% 姓名区上方留白：整页的第一口气，留足了才显得沉稳。
+\vspace*{.5\entryskip}
+
+% ---------------- header (as in the reference: date left, identity right) --
+\noindent
+\begin{minipage}[t]{.4\textwidth}
+  \begin{flushleft}
+    \textit{Last updated \the\day\ \monthname\ \the\year}
+  \end{flushleft}
+\end{minipage}%
+\begin{minipage}[t]{.6\textwidth}
+  \begin{flushright}
+    {\huge\bfseries Wang Zihao}
+
+    \vspace{.5\entryskip}
+
+    Department of Psychology and Behavioral Sciences,\\
+    Zhejiang University
+
+    \vspace{.5\entryskip}
+
+    \href{mailto:psychwangzihao@zju.edu.cn}{psychwangzihao@zju.edu.cn}
+
+    \vspace{.3\entryskip}
+
+    \href{https://orcid.org/0009-0000-3877-3496}{ORCiD} \ | \
+    \href{https://psychwangzihao.github.io}{Personal Homepage}
+  \end{flushright}
+\end{minipage}\par\vspace{2.56\entryskip}
+
+% ---------------- education ----------------
+\section{Education}
+
+\entry
+{2025 -- 2029}
+{B.Sc. in Psychology (Qiushi Honor's Program)}
+{Zhejiang University}
+{Hangzhou, China}
+{Expected June 2029. GPA 3.93/4.3 (87.28/100).
+
+ \textbf{Methods \& statistics}: Experimental Design and Statistics in Psychology; Structural
+ Equation Modeling and Its Applications; Research Techniques in Psychology.
+
+ \textbf{Computing}: Psychology Experiment Programming; Lab and Fundamentals of Programming.
+
+ \textbf{Mathematics}: Probability and Mathematical Statistics; Linear Algebra (H); Calculus (H); Logics (H).}
+
+\entry
+{Spring 2027}
+{College of Arts and Sciences Exchange Program}
+{Cornell University}
+{Ithaca, NY, USA}
+{Undergraduate coursework in Cognitive Science.}
+
+% ---------------- technical skills ----------------
+\section{Technical Skills}
+
+\skillentry{Statistical software}{MATLAB, Python, C; R (beginner; self-studying \emph{Data Science for
+ Psychologists})}
+
+\skillentry{Statistics}{Experimental design; signal detection theory; regression; structural equation
+ modeling; probability and mathematical statistics}
+
+\skillentry{Tools}{Git; command line; LaTeX; Jekyll (the group's public website); Windows (including
+ Remote Desktop), macOS}
+
+\skillentry{Experiment software}{PsychoPy, jsPsych}
+
+\skillentry{Data}{Behavioral experiments; EEG/ERP; fMRI; eye-tracking; computational modeling}
+
+% ---------------- research experience ----------------
+\section{Research Experience}
+
+\entry
+{}
+{Undergraduate Researcher, Dr.\ Yuzheng Hu}
+{Zhejiang University}
+{}
+{}
+
+\entry
+{2026 -- Present}
+{Visual Mental Imagery and Aphantasia}
+{Zhejiang University, in collaboration with Dr. Jianghao Liu, Paris Brain Institute (ICM)}
+{}
+{Using signal detection theory to study how imagination affects perception: a near-threshold perceptual
+ detection task paired with an imagery task, plus electrophysiological and neuromodulation measures.
+ Built the experimental platform; responsible for participant recruitment, data collection and analysis,
+ and quality control.}
+
+\entry
+{2026}
+{Acquired Silent Reading Disorder: A Single-Case Study}
+{Zhejiang University}
+{}
+{Designed the behavioral battery: a 2.5-hour remote session (interview, YBOCS/VVIQ/BAIS, rapid automatized
+ naming, five jsPsych tasks) and an in-lab picture--text matching task over one to ten characters under
+ five pacing conditions. Proposed a learned gating-deficit account of auditory imagery and followed up
+ the case after recovery.}
+
+% ---------------- service ----------------
+\section{Leadership \& Service}
+
+\entry
+{Dec 2026}
+{Reviewer, \emph{Psychological Research}}
+{Springer Nature}
+{}
+{Reviewed one manuscript.}
+
+\entry
+{2026 -- Present}
+{Founder and Coordinator, Consciousness Observers (CO-LAB)}
+{Zhejiang University}
+{}
+{Founded a cross-department student research group; designed and maintain its public website.}
+
+% ---------------- honours ----------------
+\section{Selected Honors}
+
+\awardentry
+{Nov 2026}
+{First-Class Scholarship, Top-Notch Student Training Program in Basic Disciplines}
+{Chu Kochen Honors College, Zhejiang University.}
+
+\awardentry
+{Nov 2026}
+{Best Presentation Award, Qiushi Honor's Program Research Exhibition}
+{Department of Psychology and Behavioral Sciences, Zhejiang University.}
+
+% ---------------- languages ----------------
+\section{Languages}
+
+\skillentry{Chinese}{Native}
+\skillentry{English}{IELTS 8.0}
+
+\end{document}
